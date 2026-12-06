@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahor – fast food kafesi, Rishton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tun:#0f1b13; --yashil:#1d3a27; --sariq:#e9b824; --oq:#f6f5ef; --kul:#b9c4bb;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--tun);color:var(--oq);line-height:1.5}
+:focus-visible{outline:3px solid var(--sariq);outline-offset:3px}
+
+/* Bosh ekran */
+.hero{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:-30px;
+  background:url(images/fon.jpg) center/cover,linear-gradient(135deg,var(--yashil),var(--tun));
+  filter:blur(9px) brightness(.5)}
+.hero-ichi{position:relative;padding:0 1rem}
+#logo{font-family:var(--serif);font-weight:500;font-size:clamp(5rem,24vw,17rem);line-height:1;letter-spacing:-.01em;display:flex;align-items:flex-end;justify-content:center}
+#logo .l{display:inline-block;will-change:opacity,transform}
+#logo .l:first-child{font-size:1.4em;font-weight:700;line-height:.8}
+.hero p{margin-top:1.5rem;color:var(--kul);font-size:1.1rem}
+.hero a.tugma{display:inline-block;margin-top:2rem;padding:.9rem 2rem;border-radius:999px;background:var(--sariq);color:var(--tun);font-weight:700;text-decoration:none}
+
+/* Menyu */
+.menyu{max-width:1200px;margin:0 auto;padding:5rem 1.25rem 6rem}
+.bosh{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;position:relative}
+.bosh h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,5vw,2.8rem)}
+#katBtn{margin-left:auto;display:flex;align-items:center;gap:.6rem;padding:.7rem 1.2rem;border:1.5px solid var(--sariq);border-radius:999px;background:transparent;color:var(--oq);font:600 1rem var(--sans);cursor:pointer}
+#katBtn svg{width:14px;height:14px;transition:transform .2s}
+#katBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#katRoyxat{position:absolute;right:0;top:calc(100% + .5rem);z-index:5;min-width:220px;list-style:none;padding:.4rem;border-radius:16px;background:var(--yashil);box-shadow:0 12px 30px rgba(0,0,0,.45);display:none}
+#katRoyxat.och{display:block}
+#katRoyxat button{width:100%;text-align:left;padding:.7rem 1rem;border:0;border-radius:10px;background:none;color:var(--oq);font:600 1rem var(--sans);cursor:pointer}
+#katRoyxat button:hover,#katRoyxat button[aria-current=true]{background:rgba(233,184,36,.18)}
+
+.slayder{position:relative}
+.yol{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.25rem 0 1rem}
+.yol::-webkit-scrollbar{display:none}
+.kart{position:relative;flex:0 0 min(290px,78vw);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--yashil);cursor:pointer}
+.rasm{position:relative;aspect-ratio:4/3;background:linear-gradient(145deg,#2c5a3b,#16301f);display:grid;place-items:center}
+.rasm::after{content:attr(data-i);font:700 4rem var(--serif);color:rgba(246,245,239,.25)}
+.rasm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.nom{padding:1rem 1.1rem 1.2rem;font-weight:700;font-size:1.1rem}
+.info{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:1.1rem;
+  background:linear-gradient(to top,rgba(15,27,19,.96) 35%,rgba(15,27,19,.6));opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
+.info b{font-family:var(--serif);font-size:1.6rem;color:var(--sariq);font-weight:700}
+.info span{font-size:.95rem;color:var(--oq)}
+.kart.och .info,.kart:focus-visible .info{opacity:1;transform:none}
+@media (hover:hover){.kart:hover .info{opacity:1;transform:none}}
+
+.str{position:absolute;top:calc(50% - 2rem);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--sariq);color:var(--tun);font-size:1.5rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.str.chap{left:-12px}.str.ong{right:-12px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.info{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-ichi">
+    <h1 id="logo" aria-label="Bahor"></h1>
+    <p>Rishtondagi fast food kafesi</p>
+    <a class="tugma" href="#menyu">Menyuni ko'rish</a>
+  </div>
+</header>
+
+<main class="menyu" id="menyu">
+  <div class="bosh">
+    <h2 id="katNomi">Menyu</h2>
+    <button id="katBtn" aria-expanded="false" aria-controls="katRoyxat">
+      Kategoriyalar
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <ul id="katRoyxat"></ul>
+  </div>
+  <div class="slayder">
+    <button class="str chap" id="oldin" aria-label="Oldingisi">&#8249;</button>
+    <div class="yol" id="yol"></div>
+    <button class="str ong" id="keyin" aria-label="Keyingisi">&#8250;</button>
+  </div>
+</main>
+
+<script>
+/* ===== MENYU MA'LUMOTLARI: narx, tarkib va rasm nomlarini shu yerdan o'zgartiring =====
+   Rasmlar "images" papkasida turadi. Namuna narxlar va tarkiblar — haqiqiylariga almashtiring. */
+const MENYU = {
+  "Hot-dog": [
+    {n:"Klassik hot-dog", p:15000, t:"Sosiska, bulochka, ketchup, xardal, bodring", r:"hotdog-klassik.jpg"},
+    {n:"Pishloqli hot-dog", p:18000, t:"Sosiska, pishloq, bulochka, sous, piyoz", r:"hotdog-pishloq.jpg"},
+    {n:"Katta hot-dog", p:22000, t:"Ikki sosiska, bulochka, pishloq, salat, sous", r:"hotdog-katta.jpg"}
+  ],
+  "Burger": [
+    {n:"Chizburger", p:28000, t:"Mol go'shti kotleti, pishloq, bodring, pomidor, sous", r:"chizburger.jpg"},
+    {n:"Double burger", p:38000, t:"Ikki kotlet, ikki pishloq, salat, piyoz, sous", r:"double-burger.jpg"},
+    {n:"Chicken burger", p:26000, t:"Tovuq filesi, salat, pomidor, mayonez", r:"chicken-burger.jpg"}
+  ],
+  "Fri va gazaklar": [
+    {n:"Kartoshka fri", p:14000, t:"Kartoshka, tuz, ketchup", r:"fri.jpg"},
+    {n:"Naggets (6 dona)", p:20000, t:"Tovuq go'shti, non qoplamasi, sous", r:"naggets.jpg"}
+  ],
+  "Ichimliklar": [
+    {n:"Coca-Cola 0.5 l", p:8000, t:"Gazlangan ichimlik", r:"kola.jpg"},
+    {n:"Limonli choy", p:6000, t:"Qora choy, limon, shakar", r:"choy.jpg"}
+  ]
+};
+
+/* ===== "Bahor" harflari: pastga aylantirganda birin-ketin yo'qoladi ===== */
+const logo = document.getElementById('logo');
+"Bahor".split('').forEach(h => { const s=document.createElement('span'); s.className='l'; s.textContent=h; s.setAttribute('aria-hidden','true'); logo.appendChild(s); });
+const harflar = [...logo.children];
+let kutish = false;
+function yoqol(){
+  kutish = false;
+  const p = Math.min(scrollY / (innerHeight * .75), 1);
+  harflar.forEach((el,i) => {
+    const boshi = i / harflar.length * .55;
+    const o = 1 - Math.min(Math.max((p - boshi) / .45, 0), 1);
+    el.style.opacity = o;
+    el.style.transform = 'translateY(' + ((1-o) * -28) + 'px)';
+  });
+}
+addEventListener('scroll', () => { if(!kutish){ kutish = true; requestAnimationFrame(yoqol); } }, {passive:true});
+yoqol();
+
+/* ===== Menyu: kategoriyalar va slayder ===== */
+const yol = document.getElementById('yol');
+const katBtn = document.getElementById('katBtn');
+const katRoyxat = document.getElementById('katRoyxat');
+const katNomi = document.getElementById('katNomi');
+const som = v => v.toLocaleString('ru-RU') + " so'm";
+
+function kategoriya(nom){
+  katNomi.textContent = nom;
+  yol.innerHTML = '';
+  MENYU[nom].forEach(t => {
+    const k = document.createElement('article');
+    k.className = 'kart'; k.tabIndex = 0;
+    k.innerHTML =
+      '<div class="rasm" data-i="' + t.n[0] + '"><img src="images/' + t.r + '" alt="' + t.n + '" loading="lazy" onerror="this.remove()"></div>' +
+      '<div class="nom">' + t.n + '</div>' +
+      '<div class="info"><b>' + som(t.p) + '</b><span>' + t.t + '</span></div>';
+    k.addEventListener('click', () => {
+      const och = k.classList.contains('och');
+      yol.querySelectorAll('.och').forEach(x => x.classList.remove('och'));
+      if(!och) k.classList.add('och');
+    });
+    k.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); k.click(); } });
+    yol.appendChild(k);
+  });
+  yol.scrollTo({left:0});
+  katRoyxat.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.textContent===nom));
+}
+
+Object.keys(MENYU).forEach(nom => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.textContent = nom;
+  b.addEventListener('click', () => { kategoriya(nom); yopish(); });
+  li.appendChild(b); katRoyxat.appendChild(li);
+});
+
+function yopish(){ katRoyxat.classList.remove('och'); katBtn.setAttribute('aria-expanded','false'); }
+katBtn.addEventListener('click', () => {
+  const och = katRoyxat.classList.toggle('och');
+  katBtn.setAttribute('aria-expanded', och);
+});
+document.addEventListener('click', e => { if(!e.target.closest('.bosh')) yopish(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') yopish(); });
+
+const qadam = () => Math.max(yol.clientWidth * .8, 290);
+document.getElementById('oldin').addEventListener('click', () => yol.scrollBy({left:-qadam(), behavior:'smooth'}));
+document.getElementById('keyin').addEventListener('click', () => yol.scrollBy({left: qadam(), behavior:'smooth'}));
+
+kategoriya(Object.keys(MENYU)[0]);
+</script>
+</body>
+</html>
